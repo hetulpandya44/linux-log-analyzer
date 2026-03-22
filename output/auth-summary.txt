@@ -1,0 +1,43 @@
+Linux Log Analyzer - Summary
+============================
+Log file        : logs\samples\auth.log.sample
+Detected type   : auth
+Analyzed at     : 2026-03-22 19:31:05
+Total log lines : 60
+Failed logins   : 51
+Successful logins : 3
+Sudo events     : 6
+Keyword hits    : 8
+Threats         : 10
+
+Top Attacker IPs
+----------------
+- 192.168.1.100: 16 failed attempts
+- 172.16.0.200: 15 failed attempts
+- 203.0.113.45: 11 failed attempts
+- 45.33.32.156: 7 failed attempts
+- 198.51.100.7: 2 failed attempts
+
+Threats
+-------
+- CRITICAL: SSH Brute-Force (192.168.1.100)
+- HIGH: SSH Brute-Force (203.0.113.45)
+- MEDIUM: SSH Brute-Force (45.33.32.156)
+- CRITICAL: SSH Brute-Force (172.16.0.200)
+- CRITICAL: Brute-Force Succeeded (192.168.1.100)
+- CRITICAL: Brute-Force Succeeded (172.16.0.200)
+- HIGH: Suspicious sudo command (ubuntu)
+- HIGH: Suspicious sudo command (ubuntu)
+- HIGH: Suspicious sudo command (root)
+- HIGH: Suspicious sudo command (root)
+
+Keyword Hits
+------------
+- [09:02:10] sudo in sudo: Mar 12 09:02:10 ubuntu sudo[1025]: ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/bin/bash
+- [09:02:45] sudo in sudo: Mar 12 09:02:45 ubuntu sudo[1026]: ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/sbin/useradd backdoor
+- [10:00:05] sudo in sudo: Mar 12 10:00:05 ubuntu sudo[3010]: hetul : TTY=pts/0 ; PWD=/home/hetul ; USER=root ; COMMAND=/usr/bin/apt-get update
+- [10:15:30] sudo in sudo: Mar 12 10:15:30 ubuntu sudo[4005]: hetul : TTY=pts/0 ; PWD=/home/hetul ; USER=root ; COMMAND=/usr/bin/systemctl status ssh
+- [11:01:30] sudo in sudo: Mar 12 11:01:30 ubuntu sudo[6025]: root : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/chmod 777 /etc/passwd
+- [11:01:30] passwd in sudo: Mar 12 11:01:30 ubuntu sudo[6025]: root : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/chmod 777 /etc/passwd
+- [11:01:45] sudo in sudo: Mar 12 11:01:45 ubuntu sudo[6026]: root : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/passwd ubuntu
+- [11:01:45] passwd in sudo: Mar 12 11:01:45 ubuntu sudo[6026]: root : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/passwd ubuntu

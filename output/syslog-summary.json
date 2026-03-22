@@ -1,0 +1,187 @@
+{
+  "stats": {
+    "total_log_lines": 15,
+    "failed_logins": 5,
+    "successful_logins": 0,
+    "sudo_events": 1,
+    "keyword_hits": 5,
+    "total_threats": 2,
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "unique_attacker_ips": 1,
+    "analyzed_at": "2026-03-22 19:25:24",
+    "log_file": "logs\\samples\\syslog.sample",
+    "detected_log_type": "syslog"
+  },
+  "threats": [
+    {
+      "id": "BF-203011388-1773453683",
+      "type": "SSH Brute-Force",
+      "source_ip": "203.0.113.88",
+      "attempt_count": 5,
+      "target_users": [
+        "root",
+        "admin",
+        "ubuntu",
+        "postgres"
+      ],
+      "window_start": "2026-03-14 07:31:23",
+      "window_end": "2026-03-14 07:31:35",
+      "severity": "MEDIUM",
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "detected_at": "2026-03-22 19:25:24",
+      "status": "OPEN"
+    },
+    {
+      "id": "PE-intern-1773453725",
+      "type": "Suspicious sudo command",
+      "user": "intern",
+      "command": "/usr/bin/passwd testuser",
+      "timestamp": "2026-03-14 07:32:05",
+      "severity": "HIGH",
+      "mitre_id": "T1548",
+      "mitre_name": "Abuse Elevation Control Mechanism",
+      "detected_at": "2026-03-22 19:25:24",
+      "status": "OPEN"
+    }
+  ],
+  "timeline": [
+    {
+      "time": "07:31:23",
+      "ip": "203.0.113.88"
+    },
+    {
+      "time": "07:31:26",
+      "ip": "203.0.113.88"
+    },
+    {
+      "time": "07:31:29",
+      "ip": "203.0.113.88"
+    },
+    {
+      "time": "07:31:32",
+      "ip": "203.0.113.88"
+    },
+    {
+      "time": "07:31:35",
+      "ip": "203.0.113.88"
+    }
+  ],
+  "top_ips": [
+    {
+      "ip": "203.0.113.88",
+      "count": 5
+    }
+  ],
+  "success_logins": [],
+  "keyword_hits": [
+    {
+      "time": "07:31:20",
+      "keyword": "error",
+      "service": "app",
+      "message": "error: failed to connect to upstream api"
+    },
+    {
+      "time": "07:31:40",
+      "keyword": "error",
+      "service": "app",
+      "message": "error: retry queue is full"
+    },
+    {
+      "time": "07:31:44",
+      "keyword": "error",
+      "service": "kernel",
+      "message": "segfault at 0 ip 00007ff6d00a sp 00007ff6c00 error 4 in analyticsd[400000+2000]"
+    },
+    {
+      "time": "07:31:44",
+      "keyword": "segfault",
+      "service": "kernel",
+      "message": "segfault at 0 ip 00007ff6d00a sp 00007ff6c00 error 4 in analyticsd[400000+2000]"
+    },
+    {
+      "time": "07:32:15",
+      "keyword": "error",
+      "service": "rsyslogd",
+      "message": "action 'action-2-builtin:omfile' suspended (module 'builtin:omfile'), retry 0. error code 1234."
+    }
+  ],
+  "event_stream": [
+    {
+      "time": "07:31:20",
+      "event_type": "keyword_hit",
+      "summary": "Keyword 'error' matched in app",
+      "raw_line": "Mar 14 07:31:20 ubuntu app[2211]: error: failed to connect to upstream api"
+    },
+    {
+      "time": "07:31:23",
+      "event_type": "failed_login",
+      "summary": "Failed password for root from 203.0.113.88 on port 55000",
+      "raw_line": "Mar 14 07:31:23 ubuntu sshd[3301]: Failed password for root from 203.0.113.88 port 55000 ssh2"
+    },
+    {
+      "time": "07:31:26",
+      "event_type": "failed_login",
+      "summary": "Failed password for admin from 203.0.113.88 on port 55001",
+      "raw_line": "Mar 14 07:31:26 ubuntu sshd[3302]: Failed password for admin from 203.0.113.88 port 55001 ssh2"
+    },
+    {
+      "time": "07:31:29",
+      "event_type": "failed_login",
+      "summary": "Failed password for ubuntu from 203.0.113.88 on port 55002",
+      "raw_line": "Mar 14 07:31:29 ubuntu sshd[3303]: Failed password for ubuntu from 203.0.113.88 port 55002 ssh2"
+    },
+    {
+      "time": "07:31:32",
+      "event_type": "failed_login",
+      "summary": "Failed password for root from 203.0.113.88 on port 55003",
+      "raw_line": "Mar 14 07:31:32 ubuntu sshd[3304]: Failed password for root from 203.0.113.88 port 55003 ssh2"
+    },
+    {
+      "time": "07:31:35",
+      "event_type": "failed_login",
+      "summary": "Failed password for postgres from 203.0.113.88 on port 55004",
+      "raw_line": "Mar 14 07:31:35 ubuntu sshd[3305]: Failed password for postgres from 203.0.113.88 port 55004 ssh2"
+    },
+    {
+      "time": "07:31:40",
+      "event_type": "keyword_hit",
+      "summary": "Keyword 'error' matched in app",
+      "raw_line": "Mar 14 07:31:40 ubuntu app[2211]: error: retry queue is full"
+    },
+    {
+      "time": "07:31:44",
+      "event_type": "keyword_hit",
+      "summary": "Keyword 'error' matched in kernel",
+      "raw_line": "Mar 14 07:31:44 ubuntu kernel: segfault at 0 ip 00007ff6d00a sp 00007ff6c00 error 4 in analyticsd[400000+2000]"
+    },
+    {
+      "time": "07:31:44",
+      "event_type": "keyword_hit",
+      "summary": "Keyword 'segfault' matched in kernel",
+      "raw_line": "Mar 14 07:31:44 ubuntu kernel: segfault at 0 ip 00007ff6d00a sp 00007ff6c00 error 4 in analyticsd[400000+2000]"
+    },
+    {
+      "time": "07:32:05",
+      "event_type": "sudo",
+      "summary": "intern ran sudo command: /usr/bin/passwd testuser",
+      "raw_line": "Mar 14 07:32:05 ubuntu sudo[3306]: intern : TTY=pts/0 ; PWD=/home/intern ; USER=root ; COMMAND=/usr/bin/passwd testuser"
+    },
+    {
+      "time": "07:32:15",
+      "event_type": "keyword_hit",
+      "summary": "Keyword 'error' matched in rsyslogd",
+      "raw_line": "Mar 14 07:32:15 ubuntu rsyslogd[801]: action 'action-2-builtin:omfile' suspended (module 'builtin:omfile'), retry 0. error code 1234."
+    }
+  ],
+  "summary": {
+    "keywords_used": [
+      "error",
+      "segfault"
+    ],
+    "most_targeted_ip": "203.0.113.88",
+    "most_targeted_attempts": 5
+  }
+}

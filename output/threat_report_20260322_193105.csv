@@ -1,0 +1,11 @@
+id,type,source_ip,attempt_count,target_users,window_start,window_end,severity,mitre_id,mitre_name,detected_at,status,user,timestamp,command
+BF-1921681100-1773286201,SSH Brute-Force,192.168.1.100,16,"['root', 'admin', 'ubuntu', 'ec2-user', 'hetul', 'postgres']",2026-03-12 09:00:01,2026-03-12 09:00:31,CRITICAL,T1110,Brute Force,2026-03-22 19:31:05,OPEN,,,
+BF-203011345-1773288000,SSH Brute-Force,203.0.113.45,11,"['root', 'admin', 'ubuntu', 'hetul']",2026-03-12 09:30:00,2026-03-12 09:30:20,HIGH,T1110,Brute Force,2026-03-22 19:31:05,OPEN,,,
+BF-453332156-1773292500,SSH Brute-Force,45.33.32.156,7,"['root', 'ubuntu', 'admin']",2026-03-12 10:45:00,2026-03-12 10:45:12,MEDIUM,T1110,Brute Force,2026-03-22 19:31:05,OPEN,,,
+BF-172160200-1773293400,SSH Brute-Force,172.16.0.200,15,"['root', 'admin', 'ubuntu', 'hetul']",2026-03-12 11:00:00,2026-03-12 11:00:28,CRITICAL,T1110,Brute Force,2026-03-22 19:31:05,OPEN,,,
+COMP-1921681100-1773286260,Brute-Force Succeeded,192.168.1.100,,,,,CRITICAL,T1078,Valid Accounts,2026-03-22 19:31:05,OPEN,ubuntu,2026-03-12 09:01:00,
+COMP-172160200-1773293460,Brute-Force Succeeded,172.16.0.200,,,,,CRITICAL,T1078,Valid Accounts,2026-03-22 19:31:05,OPEN,root,2026-03-12 11:01:00,
+PE-ubuntu-1773286330,Suspicious sudo command,,,,,,HIGH,T1548,Abuse Elevation Control Mechanism,2026-03-22 19:31:05,OPEN,ubuntu,2026-03-12 09:02:10,/bin/bash
+PE-ubuntu-1773286365,Suspicious sudo command,,,,,,HIGH,T1548,Abuse Elevation Control Mechanism,2026-03-22 19:31:05,OPEN,ubuntu,2026-03-12 09:02:45,/usr/sbin/useradd backdoor
+PE-root-1773293490,Suspicious sudo command,,,,,,HIGH,T1548,Abuse Elevation Control Mechanism,2026-03-22 19:31:05,OPEN,root,2026-03-12 11:01:30,/usr/bin/chmod 777 /etc/passwd
+PE-root-1773293505,Suspicious sudo command,,,,,,HIGH,T1548,Abuse Elevation Control Mechanism,2026-03-22 19:31:05,OPEN,root,2026-03-12 11:01:45,/usr/bin/passwd ubuntu
