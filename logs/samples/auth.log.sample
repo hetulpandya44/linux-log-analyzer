@@ -1,0 +1,60 @@
+Mar 12 09:00:01 ubuntu sshd[1001]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:03 ubuntu sshd[1002]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:05 ubuntu sshd[1003]: Failed password for ubuntu from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:07 ubuntu sshd[1004]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:09 ubuntu sshd[1005]: Failed password for ec2-user from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:11 ubuntu sshd[1006]: Failed password for ubuntu from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:13 ubuntu sshd[1007]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:15 ubuntu sshd[1008]: Failed password for hetul from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:17 ubuntu sshd[1009]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:19 ubuntu sshd[1010]: Failed password for admin from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:21 ubuntu sshd[1011]: Failed password for ubuntu from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:23 ubuntu sshd[1012]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:25 ubuntu sshd[1013]: Failed password for postgres from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:27 ubuntu sshd[1014]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:29 ubuntu sshd[1015]: Failed password for ubuntu from 192.168.1.100 port 22 ssh2
+Mar 12 09:00:31 ubuntu sshd[1016]: Failed password for root from 192.168.1.100 port 22 ssh2
+Mar 12 09:01:00 ubuntu sshd[1020]: Accepted password for ubuntu from 192.168.1.100 port 22 ssh2
+Mar 12 09:02:10 ubuntu sudo[1025]: ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/bin/bash
+Mar 12 09:02:45 ubuntu sudo[1026]: ubuntu : TTY=pts/0 ; PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/sbin/useradd backdoor
+Mar 12 09:30:00 ubuntu sshd[2001]: Failed password for root from 203.0.113.45 port 54000 ssh2
+Mar 12 09:30:02 ubuntu sshd[2002]: Failed password for admin from 203.0.113.45 port 54001 ssh2
+Mar 12 09:30:04 ubuntu sshd[2003]: Failed password for ubuntu from 203.0.113.45 port 54002 ssh2
+Mar 12 09:30:06 ubuntu sshd[2004]: Failed password for root from 203.0.113.45 port 54003 ssh2
+Mar 12 09:30:08 ubuntu sshd[2005]: Failed password for root from 203.0.113.45 port 54004 ssh2
+Mar 12 09:30:10 ubuntu sshd[2006]: Failed password for ubuntu from 203.0.113.45 port 54005 ssh2
+Mar 12 09:30:12 ubuntu sshd[2007]: Failed password for hetul from 203.0.113.45 port 54006 ssh2
+Mar 12 09:30:14 ubuntu sshd[2008]: Failed password for root from 203.0.113.45 port 54007 ssh2
+Mar 12 09:30:16 ubuntu sshd[2009]: Failed password for root from 203.0.113.45 port 54008 ssh2
+Mar 12 09:30:18 ubuntu sshd[2010]: Failed password for ubuntu from 203.0.113.45 port 54009 ssh2
+Mar 12 09:30:20 ubuntu sshd[2011]: Failed password for root from 203.0.113.45 port 54010 ssh2
+Mar 12 10:00:00 ubuntu sshd[3001]: Failed password for root from 198.51.100.7 port 60000 ssh2
+Mar 12 10:00:02 ubuntu sshd[3002]: Failed password for admin from 198.51.100.7 port 60001 ssh2
+Mar 12 10:00:05 ubuntu sudo[3010]: hetul : TTY=pts/0 ; PWD=/home/hetul ; USER=root ; COMMAND=/usr/bin/apt-get update
+Mar 12 10:15:00 ubuntu sshd[4001]: Accepted publickey for hetul from 10.0.0.5 port 22 ssh2
+Mar 12 10:15:30 ubuntu sudo[4005]: hetul : TTY=pts/0 ; PWD=/home/hetul ; USER=root ; COMMAND=/usr/bin/systemctl status ssh
+Mar 12 10:45:00 ubuntu sshd[5001]: Failed password for root from 45.33.32.156 port 48120 ssh2
+Mar 12 10:45:02 ubuntu sshd[5002]: Failed password for root from 45.33.32.156 port 48121 ssh2
+Mar 12 10:45:04 ubuntu sshd[5003]: Failed password for ubuntu from 45.33.32.156 port 48122 ssh2
+Mar 12 10:45:06 ubuntu sshd[5004]: Failed password for admin from 45.33.32.156 port 48123 ssh2
+Mar 12 10:45:08 ubuntu sshd[5005]: Failed password for root from 45.33.32.156 port 48124 ssh2
+Mar 12 10:45:10 ubuntu sshd[5006]: Failed password for ubuntu from 45.33.32.156 port 48125 ssh2
+Mar 12 10:45:12 ubuntu sshd[5007]: Failed password for root from 45.33.32.156 port 48126 ssh2
+Mar 12 11:00:00 ubuntu sshd[6001]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:02 ubuntu sshd[6002]: Failed password for admin from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:04 ubuntu sshd[6003]: Failed password for ubuntu from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:06 ubuntu sshd[6004]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:08 ubuntu sshd[6005]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:10 ubuntu sshd[6006]: Failed password for hetul from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:12 ubuntu sshd[6007]: Failed password for ubuntu from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:14 ubuntu sshd[6008]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:16 ubuntu sshd[6009]: Failed password for admin from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:18 ubuntu sshd[6010]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:20 ubuntu sshd[6011]: Failed password for ubuntu from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:22 ubuntu sshd[6012]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:24 ubuntu sshd[6013]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:26 ubuntu sshd[6014]: Failed password for ubuntu from 172.16.0.200 port 22 ssh2
+Mar 12 11:00:28 ubuntu sshd[6015]: Failed password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:01:00 ubuntu sshd[6020]: Accepted password for root from 172.16.0.200 port 22 ssh2
+Mar 12 11:01:30 ubuntu sudo[6025]: root : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/chmod 777 /etc/passwd
+Mar 12 11:01:45 ubuntu sudo[6026]: root : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/passwd ubuntu

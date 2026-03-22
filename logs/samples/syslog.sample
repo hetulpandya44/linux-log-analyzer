@@ -1,0 +1,15 @@
+Mar 14 07:30:01 ubuntu CRON[1001]: (root) CMD (run-parts /etc/cron.hourly)
+Mar 14 07:30:06 ubuntu systemd[1]: Started Daily apt download activities.
+Mar 14 07:31:10 ubuntu kernel: usb 1-2: reset full-speed USB device number 4 using xhci_hcd
+Mar 14 07:31:15 ubuntu app[2211]: warning: worker took longer than expected to respond
+Mar 14 07:31:20 ubuntu app[2211]: error: failed to connect to upstream api
+Mar 14 07:31:23 ubuntu sshd[3301]: Failed password for root from 203.0.113.88 port 55000 ssh2
+Mar 14 07:31:26 ubuntu sshd[3302]: Failed password for admin from 203.0.113.88 port 55001 ssh2
+Mar 14 07:31:29 ubuntu sshd[3303]: Failed password for ubuntu from 203.0.113.88 port 55002 ssh2
+Mar 14 07:31:32 ubuntu sshd[3304]: Failed password for root from 203.0.113.88 port 55003 ssh2
+Mar 14 07:31:35 ubuntu sshd[3305]: Failed password for postgres from 203.0.113.88 port 55004 ssh2
+Mar 14 07:31:40 ubuntu app[2211]: error: retry queue is full
+Mar 14 07:31:44 ubuntu kernel: segfault at 0 ip 00007ff6d00a sp 00007ff6c00 error 4 in analyticsd[400000+2000]
+Mar 14 07:32:05 ubuntu sudo[3306]: intern : TTY=pts/0 ; PWD=/home/intern ; USER=root ; COMMAND=/usr/bin/passwd testuser
+Mar 14 07:32:15 ubuntu rsyslogd[801]: action 'action-2-builtin:omfile' suspended (module 'builtin:omfile'), retry 0. error code 1234.
+Mar 14 07:32:30 ubuntu app[2211]: warning: recovered after reconnect

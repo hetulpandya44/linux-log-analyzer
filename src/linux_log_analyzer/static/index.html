@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Log Analyzer</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --panel: #ffffff;
+      --text: #243b53;
+      --muted: #52606d;
+      --line: #d9e2ec;
+      --accent: #1d4ed8;
+      --danger: #c92a2a;
+      --warning: #e67700;
+      --ok: #2b8a3e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: white;
+    }
+
+    header h1 { margin: 0 0 6px; }
+    header p { margin: 0; opacity: 0.9; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    input, select, button {
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      background: white;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2, .panel h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .big-number {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .critical { background: #ffe3e3; color: var(--danger); }
+    .high { background: #fff3bf; color: var(--warning); }
+    .medium { background: #fff9db; color: var(--warning); }
+    .good { background: #d3f9d8; color: var(--ok); }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Linux Log Analyzer</h1>
+    <p>A small Flask dashboard for auth.log and syslog summaries, keyword filtering, and simple login anomaly checks.</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="keywordInput" value="sudo,passwd" aria-label="Keywords">
+      <select id="logType">
+        <option value="auto">Auto</option>
+        <option value="auth">auth.log</option>
+        <option value="syslog">syslog</option>
+      </select>
+      <button class="primary" onclick="runAnalysis()">Analyze</button>
+      <button onclick="exportText()">Export Text</button>
+      <button onclick="refreshData()">Refresh</button>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h2>Log Lines</h2><div class="big-number" id="totalLines">0</div></div>
+      <div class="card"><h2>Threats</h2><div class="big-number" id="totalThreats">0</div></div>
+      <div class="card"><h2>Failed Logins</h2><div class="big-number" id="failedLogins">0</div></div>
+      <div class="card"><h2>Keyword Hits</h2><div class="big-number" id="keywordHits">0</div></div>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Detected Threats</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Type</th>
+              <th>Source</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody id="threatBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Top Attacker IPs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>IP</th>
+              <th>Attempts</th>
+            </tr>
+          </thead>
+          <tbody id="ipBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>Keyword Hits</h2>
+      <pre id="keywordOutput">Run analysis to see highlighted lines.</pre>
+    </section>
+
+    <section class="panel" style="margin-top: 16px;">
+      <h2>Recent Event Stream</h2>
+      <pre id="eventOutput">No events yet.</pre>
+    </section>
+  </main>
+
+  <script>
+    async function refreshData() {
+      const response = await fetch("/api/results");
+      const data = await response.json();
+      render(data);
+    }
+
+    async function runAnalysis() {
+      const payload = {
+        log_type: document.getElementById("logType").value,
+        keywords: document.getElementById("keywordInput").value,
+      };
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (result.ok) {
+        render(result.data);
+      } else {
+        alert(result.error);
+      }
+    }
+
+    async function exportText() {
+      const response = await fetch("/api/export/text");
+      const result = await response.json();
+      alert(result.file);
+    }
+
+    function render(data) {
+      document.getElementById("totalLines").textContent = data.stats.total_log_lines;
+      document.getElementById("totalThreats").textContent = data.stats.total_threats;
+      document.getElementById("failedLogins").textContent = data.stats.failed_logins;
+      document.getElementById("keywordHits").textContent = data.stats.keyword_hits;
+
+      const threatBody = document.getElementById("threatBody");
+      threatBody.innerHTML = "";
+      if (!data.threats.length) {
+        threatBody.innerHTML = "<tr><td colspan='4'>No threats detected.</td></tr>";
+      } else {
+        data.threats.forEach((threat) => {
+          const row = document.createElement("tr");
+          const badgeClass = threat.severity === "CRITICAL" ? "critical" : threat.severity === "HIGH" ? "high" : "medium";
+          row.innerHTML = `
+            <td><span class="badge ${badgeClass}">${escapeHtml(threat.severity)}</span></td>
+            <td>${escapeHtml(threat.type)}</td>
+            <td>${escapeHtml(threat.source_ip || threat.user || "-")}</td>
+            <td>${escapeHtml(threat.window_start || threat.timestamp || "-")}</td>
+          `;
+          threatBody.appendChild(row);
+        });
+      }
+
+      const ipBody = document.getElementById("ipBody");
+      ipBody.innerHTML = "";
+      if (!data.top_ips.length) {
+        ipBody.innerHTML = "<tr><td colspan='2'>No attacker IPs found.</td></tr>";
+      } else {
+        data.top_ips.forEach((item) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `<td>${escapeHtml(item.ip)}</td><td>${item.count}</td>`;
+          ipBody.appendChild(row);
+        });
+      }
+
+      const keywordLines = data.keyword_hits.map((hit) => {
+        return `[${hit.time}] ${hit.keyword} in ${hit.service}: ${hit.message}`;
+      });
+      document.getElementById("keywordOutput").textContent = keywordLines.join("\n") || "No keyword hits.";
+
+      const eventLines = data.event_stream.map((event) => {
+        return `[${event.time}] ${event.event_type} - ${event.summary}`;
+      });
+      document.getElementById("eventOutput").textContent = eventLines.join("\n") || "No events yet.";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    refreshData();
+  </script>
+</body>
+</html>
