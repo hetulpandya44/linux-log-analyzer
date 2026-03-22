@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620">
+  <rect width="980" height="620" fill="#08111d"/>
+  <rect x="18" y="18" width="944" height="584" rx="14" fill="#111827" stroke="#1f2937"/>
+  <rect x="18" y="18" width="944" height="42" rx="14" fill="#1f2937"/>
+  <circle cx="42" cy="39" r="7" fill="#ef4444"/>
+  <circle cx="64" cy="39" r="7" fill="#f59e0b"/>
+  <circle cx="86" cy="39" r="7" fill="#22c55e"/>
+  <text x="120" y="44" fill="#cbd5e1" font-size="18" font-family="Consolas, 'Courier New', monospace">PowerShell - auth log analysis</text>
+  <g fill="#e5e7eb" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">
+    <text x="36" y="96">
+      <tspan x="36" dy="0">&gt; python cli.py --log-file logs/samples/auth.log.sample --keywords sudo,passwd --format text --csv</tspan>
+      <tspan x="36" dy="32" fill="#93c5fd">Linux Log Analyzer - Summary</tspan>
+      <tspan x="36" dy="28">============================</tspan>
+      <tspan x="36" dy="28">Failed logins      : 51</tspan>
+      <tspan x="36" dy="28">Successful logins  : 3</tspan>
+      <tspan x="36" dy="28">Sudo events        : 6</tspan>
+      <tspan x="36" dy="28">Keyword hits       : 8</tspan>
+      <tspan x="36" dy="28">Threats            : 10</tspan>
+      <tspan x="36" dy="36" fill="#a7f3d0">Top Attacker IPs</tspan>
+      <tspan x="36" dy="28">- 192.168.1.100: 16 failed attempts</tspan>
+      <tspan x="36" dy="28">- 172.16.0.200: 15 failed attempts</tspan>
+      <tspan x="36" dy="28">- 203.0.113.45: 11 failed attempts</tspan>
+      <tspan x="36" dy="36" fill="#fca5a5">- CRITICAL: SSH Brute-Force (192.168.1.100)</tspan>
+      <tspan x="36" dy="28" fill="#fdba74">- HIGH: SSH Brute-Force (203.0.113.45)</tspan>
+      <tspan x="36" dy="28" fill="#fca5a5">- CRITICAL: Brute-Force Succeeded (172.16.0.200)</tspan>
+      <tspan x="36" dy="28" fill="#fdba74">- HIGH: Suspicious sudo command (root)</tspan>
+    </text>
+  </g>
+</svg>
